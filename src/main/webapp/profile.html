@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - NexGen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700&family=Inter:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/profile.css">
+    <link rel="stylesheet" href="assets/css/landing.css">
+    <style>
+        :root {
+            --primary-color: #D4A574; /* Indigo/Blue tone */
+            --primary-hover: #e3b862;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --bg-light: #f3f4f6;
+            --border-color: #e5e7eb;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+            --white: #ffffff;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Grid Layout */
+        .address-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 220px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        .badge {
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background-color: #e0e7ff;
+            color: var(--primary-color);
+        }
+
+        .address-details {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .btn-text {
+            background: transparent;
+            color: var(--text-gray);
+        }
+
+        .btn-text:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-danger-text {
+            background: transparent;
+            color: var(--text-gray);
+        }
+
+        .btn-danger-text:hover {
+            color: var(--danger-color);
+        }
+
+        /* Add New Card (Dashed) */
+        .add-card {
+            border: 2px dashed #d1d5db;
+            background-color: transparent;
+            box-shadow: none;
+            cursor: pointer;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 100%; /* Match height of other cards if possible, or auto */
+        }
+
+        .add-card:hover {
+            border-color: var(--primary-color);
+            background-color: #f5f7ff;
+            transform: none; /* Disable lift effect for this one */
+        }
+
+        .add-icon {
+            font-size: 32px;
+            color: #9ca3af;
+            margin-bottom: 8px;
+        }
+
+        .add-text {
+            color: var(--text-gray);
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        /* MODAL / POPUP STYLES */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            width: 90%;
+            max-width: 500px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 235, 16, 0.1);
+        }
+
+        .row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .checkbox-wrapper input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .checkbox-wrapper label {
+            font-size: 13px;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            background-color: #f9fafb;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--text-dark);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .address-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<header-content></header-content>
+<div class="page-container" style="margin-top: 5rem">
+
+    <!-- Logout Button -->
+    <div class="logout-container">
+        <a href="#" class="logout-link">
+            <span onclick="signOut()">Logout</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+        </a>
+    </div>
+
+    <div class="content-wrapper">
+        <!-- Header Section -->
+        <header class="profile-header">
+            <span class="member-badge" id="member-badge">Member Since 20**</span>
+            <h1 class="profile-name" id="profile-name"></h1>
+            <p class="profile-subtitle">Welcome back to your NexGen account. Manage your profile, Addresses and
+                Orders.</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-navigation">
+            <button class="tab-button active" data-tab="account">Account</button>
+            <button class="tab-button" data-tab="orders">Orders</button>
+            <button class="tab-button" data-tab="addresses">Addresses</button>
+            <button class="tab-button" data-tab="preferences">Preferences</button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="tab-content-container">
+
+            <!-- ACCOUNT TAB -->
+            <div class="tab-content active" id="account-tab">
+                <div class="card-grid">
+                    <!-- Personal Details Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <div class="icon-circle">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="1.5">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <h2 class="card-title">Personal Details</h2>
+                            <span id="userId" disabled></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-input" id="firstName" placeholder="Ex: John">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-input" id="lastName" placeholder="Ex: Smith">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" id="emailAddress"
+                                   placeholder="Ex: johnsmith@example.com" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" id="mobile" placeholder="Ex: (07)0 000 0000">
+                        </div>
+                    </div>
+
+                    <!-- Security Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <div class="icon-circle">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                     stroke-width="1.5">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                            <h2 class="card-title">Security</h2>
+                        </div>
+
+                        <div class="form-group password-wrapper">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-input" id="currentPassword" disabled placeholder="••••••••">
+                            <span id="togglePassword" class="toggle-icon">🙈</span>
+
+                            <style>
+                                .password-wrapper {
+                                    position: relative;
+                                }
+
+                                .toggle-icon {
+                                    margin-top: 0.3rem;
+                                    position: absolute;
+                                    right: 10px;
+                                    cursor: pointer;
+                                    user-select: none;
+                                }
+
+                            </style>
+                            <script>
+                                const passwordInput = document.getElementById("currentPassword");
+                                const toggleIcon = document.getElementById("togglePassword");
+
+                                toggleIcon.addEventListener("click", () => {
+                                    const isPassword = passwordInput.type === "password";
+
+                                    // Toggle input type
+                                    passwordInput.type = isPassword ? "text" : "password";
+
+                                    // Toggle icon (optional)
+                                    toggleIcon.textContent = isPassword ? "👁️" : "🙈";
+                                });
+                            </script>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-input" id="newPassword" placeholder="••••••••">
+                            <p class="form-helper">Password must be at least 8 characters long and include a number and
+                                a special character.</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" class="form-input" id="confirmPassword" placeholder="••••••••">
+                            <p class="form-helper">Confirm Password must match with New Password!.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button class="save-button" onclick="userDataUpdate()">Save Changes</button>
+                </div>
+
+                <!-- Toast Notification -->
+                <div class="toast" id="toast1"></div>
+            </div>
+
+            <!-- ORDERS TAB -->
+            <div class="tab-content" id="orders-tab">
+                <div class="orders-container">
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <span class="order-number">Order #10847</span>
+                                <span class="order-date">Placed on December 15, 2023</span>
+                            </div>
+                            <span class="order-status status-delivered">Delivered</span>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <div class="item-image"></div>
+                                <div class="item-details">
+                                    <h3 class="item-name">Galaxy S24 Ultra</h3>
+                                    <p class="item-meta">512GB · Titanium Gray · Qty: 1</p>
+                                </div>
+                                <div class="item-price">$1,299.00</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="item-image"></div>
+                                <div class="item-details">
+                                    <h3 class="item-name">Wireless Charging Pad</h3>
+                                    <p class="item-meta">15W Fast Charge · Black · Qty: 1</p>
+                                </div>
+                                <div class="item-price">$49.00</div>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-total">
+                                <span>Total</span>
+                                <span class="total-amount">$1,348.00</span>
+                            </div>
+                            <div class="order-actions">
+                                <a href="#" class="order-action-link">View Details</a>
+                                <a href="#" class="order-action-link">Track Shipment</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <span class="order-number">Order #10792</span>
+                                <span class="order-date">Placed on November 28, 2023</span>
+                            </div>
+                            <span class="order-status status-processing">Processing</span>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <div class="item-image"></div>
+                                <div class="item-details">
+                                    <h3 class="item-name">Sony WH-1000XM5 Headphones</h3>
+                                    <p class="item-meta">Midnight Blue · Qty: 1</p>
+                                </div>
+                                <div class="item-price">$399.00</div>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-total">
+                                <span>Total</span>
+                                <span class="total-amount">$399.00</span>
+                            </div>
+                            <div class="order-actions">
+                                <a href="#" class="order-action-link">View Details</a>
+                                <a href="#" class="order-action-link">Cancel Order</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-info">
+                                <span class="order-number">Order #10654</span>
+                                <span class="order-date">Placed on October 12, 2023</span>
+                            </div>
+                            <span class="order-status status-delivered">Delivered</span>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <div class="item-image"></div>
+                                <div class="item-details">
+                                    <h3 class="item-name">iPad Pro 12.9" M2</h3>
+                                    <p class="item-meta">256GB · Space Gray · Qty: 1</p>
+                                </div>
+                                <div class="item-price">$1,099.00</div>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-total">
+                                <span>Total</span>
+                                <span class="total-amount">$1,099.00</span>
+                            </div>
+                            <div class="order-actions">
+                                <a href="#" class="order-action-link">View Details</a>
+                                <a href="#" class="order-action-link">Reorder</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADDRESSES TAB -->
+            <div class="tab-content" id="addresses-tab">
+                <div class="addresses-grid" id="addressGrid">
+
+                    <!--Address Cards here-->
+
+                    <button class="add-address-card" id="addAddressBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.5">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Add New Address</span>
+                    </button>
+
+                </div>
+
+
+                <!-- MODAL POPUP -->
+                <div class="modal-overlay" id="modalOverlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="modal-title">Add New Address</h3>
+                            <button class="close-modal" id="closeModalX">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addAddressForm">
+                                <div class="form-group">
+                                    <label class="form-label" for="fullName">Full Name</label>
+                                    <input type="text" id="fullName" class="form-input" placeholder="e.g. John Doe"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Address Line One</label>
+                                    <input type="text" id="addressLineOne" class="form-input"
+                                           placeholder="Street address line one"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Address Line Two</label>
+                                    <input type="text" id="addressLineTwo" class="form-input"
+                                           placeholder="Street address line two"
+                                           required>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col">
+                                        <label class="form-label">City</label>
+                                        <select id="citySelect" class="form-input">
+                                            <option value="0">Select City</option>
+                                        </select>
+                                    </div>
+                                    <div class="col">
+                                        <label class="form-label">Postal Code</label>
+                                        <input type="text" id="addressPostalCode" class="form-input" placeholder="10001"
+                                               required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col">
+                                        <label class="form-label">Mobile</label>
+                                        <input type="text" id="addressMobile" class="form-input"
+                                               placeholder="07* *** ****">
+                                    </div>
+                                </div>
+
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="setDefault">
+                                    <label for="setDefault">Set as default address</label>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" id="cancelBtn">Cancel</button>
+                            <button class="btn btn-primary" id="saveBtn" onclick="addNewAddress()">Add Address</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODAL POPUP 2 -->
+                <div class="modal-overlay" id="modalOverlay2">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="modal-title">Update Address</h3>
+                            <button class="close-modal" id="closeModalX2">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="updateAddressForm">
+                                <span id="addressId" disabled></span>
+                                <div class="form-group">
+                                    <label class="form-label" for="fullName">Full Name</label>
+                                    <input type="text" id="updatefullName" class="form-input" placeholder="e.g. John Doe"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Address Line One</label>
+                                    <input type="text" id="updateaddressLineOne" class="form-input"
+                                           placeholder="Street address line one"
+                                           required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Address Line Two</label>
+                                    <input type="text" id="updateaddressLineTwo" class="form-input"
+                                           placeholder="Street address line two"
+                                           required>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col">
+                                        <label class="form-label">City</label>
+                                        <select id="updatecitySelect" class="form-input" disabled>
+                                            <option value="0">Select City</option>
+                                        </select>
+                                    </div>
+                                    <div class="col">
+                                        <label class="form-label">Postal Code</label>
+                                        <input type="text" id="updateaddressPostalCode" class="form-input" placeholder="10001"
+                                               required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col">
+                                        <label class="form-label">Mobile</label>
+                                        <input type="text" id="updateaddressMobile" class="form-input"
+                                               placeholder="07* *** ****">
+                                    </div>
+                                </div>
+
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="updatesetDefault">
+                                    <label for="setDefault">Set as default address</label>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" id="cancelBtn2">Cancel</button>
+                            <button class="btn btn-primary" id="updateBtn" onclick="addressUpdate()">Save Address</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toast Notification -->
+                <div class="toast" id="toast"></div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // DOM Elements
+        const addBtn = document.getElementById('addAddressBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeModalX = document.getElementById('closeModalX');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const modalOverlay2 = document.getElementById('modalOverlay2');
+        const closeModalX2 = document.getElementById('closeModalX2');
+        const cancelBtn2 = document.getElementById('cancelBtn2');
+        const toast = document.getElementById('toast');
+
+        const fullName = document.getElementById('fullName');
+        const addressLineOne = document.getElementById('addressLineOne');
+        const addressLineTwo = document.getElementById('addressLineTwo');
+        const CitySelect = document.getElementById('citySelect');
+        const addressPostalCode = document.getElementById('addressPostalCode');
+        const addressMobile = document.getElementById('addressMobile');
+        const setDefault = document.getElementById('setDefault');
+
+        const updatefullName = document.getElementById('updatefullName');
+        const updateaddressLineOne = document.getElementById('updateaddressLineOne');
+        const updateaddressLineTwo = document.getElementById('updateaddressLineTwo');
+        const updateCitySelect = document.getElementById('updatecitySelect');
+        const updateaddressPostalCode = document.getElementById('updateaddressPostalCode');
+        const updateaddressMobile = document.getElementById('updateaddressMobile');
+        const updatesetDefault = document.getElementById('updatesetDefault');
+
+
+        // Open Modal
+        const openModal = () => {
+            modalOverlay.classList.add('active');
+
+            setTimeout(() => document.getElementById('fullName').focus(), 100);
+        };
+
+        // Close Modal
+        const closeModal = () => {
+            modalOverlay.classList.remove('active');
+            modalOverlay2.classList.remove('active');
+        };
+
+        // Show Toast
+        const showToast = (message) => {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        };
+
+
+
+        // Click "Add New Address"
+        addBtn.addEventListener('click', openModal);
+
+        // Click Close X
+        closeModalX.addEventListener('click', function () {
+
+                closeModal();
+                fullName.value = '';
+                addressLineOne.value = '';
+                addressLineTwo.value = '';
+                CitySelect.value = 0;
+                addressPostalCode.value = '';
+                addressMobile.value = '';
+                setDefault.value = '';
+
+        });
+
+        // Click Cancel
+        cancelBtn.addEventListener('click', function () {
+                closeModal();
+                fullName.value = '';
+                addressLineOne.value = '';
+                addressLineTwo.value = '';
+                CitySelect.value = 0;
+                addressPostalCode.value = '';
+                addressMobile.value = '';
+                setDefault.value = '';
+
+        });
+
+        // Click Outside Modal (Overlay)
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+
+                fullName.value = '';
+                addressLineOne.value = '';
+                addressLineTwo.value = '';
+                CitySelect.value = 1;
+                addressPostalCode.value = '';
+                addressMobile.value = '';
+                setDefault.value = '';
+            }
+        });
+
+
+/*--------------------------------------------------------------*/
+        // Click Close X 2
+        closeModalX2.addEventListener('click', closeModal);
+
+        // Click Cancel 2
+        cancelBtn2.addEventListener('click', closeModal);
+
+        // Click Outside Modal (Overlay) 2
+        modalOverlay2.addEventListener('click', (e) => {
+            if (e.target === modalOverlay2) {
+                closeModal();
+
+                updatefullName.value = '';
+                updateaddressLineOne.value = '';
+                updateaddressLineTwo.value = '';
+                updateCitySelect.value = 0;
+                updateaddressPostalCode.value = '';
+                updateaddressMobile.value = '';
+                updatesetDefault.value = '';
+            }
+        });
+
+        // Handle Save
+        // saveBtn.addEventListener('click', (e) => {
+        //     e.preventDefault();
+        //
+        //     // Get form values
+        //     const name = document.getElementById('fullName').value.trim();
+        //     const address = document.getElementById('addressLine').value.trim();
+        //     const cityId = document.getElementById('cityId').value.trim();
+        //     const state = document.getElementById('state').value.trim();
+        //     const zip = document.getElementById('zip').value.trim();
+        //     const country = document.getElementById('country').value.trim();
+        //     const setDefault = document.getElementById('setDefault').checked;
+        //
+        //     // Basic Validation
+        //     if (!name || !address || !cityId || !state || !zip) {
+        //         // Simple visual shake or focus on empty field could go here
+        //         document.getElementById('fullName').focus();
+        //         return;
+        //     }
+        //
+        //     // Create Data Object
+        //     const newAddressData = {
+        //         name, address, cityId, state, zip, country, setDefault
+        //     };
+        //
+        //     // Create DOM Element
+        //     const newCard = createAddressCard(newAddressData);
+        //
+        //     // Insert before the "Add New" button
+        //     // We assume the addBtn is always the last child
+        //     addressGrid.insertBefore(newCard, addBtn);
+        //
+        //     // Reset form and close
+        //     addAddressForm.reset();
+        //     closeModal();
+        //     showToast('Address added successfully!');
+        // });
+    });
+
+</script>
+
+<footer-content></footer-content>
+
+<script src="assets/js/profile.js"></script>
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+<script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+</html>

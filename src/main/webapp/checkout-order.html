@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen | Checkout</title>
+    <style>
+        :root {
+            --primary-color: #222;
+            --accent-color: #d4a373; /* Gold/Bronze accent */
+            --bg-color: #f9f9f9;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            color: var(--text-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 10%;
+            background: white;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .logo { font-weight: bold; font-size: 24px; color: var(--accent-color); }
+
+        nav a { margin-left: 20px; text-decoration: none; color: #666; font-size: 14px; }
+
+        .checkout-container {
+            display: flex;
+            max-width: 1100px;
+            margin: 40px auto;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .order-summary, .payment-details {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .order-summary { flex: 2; }
+        .payment-details { flex: 1.5; }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item img { border-radius: 4px; margin-right: 15px; }
+
+        .item-info { flex-grow: 1; }
+        .item-info h4 { margin: 0; font-size: 16px; }
+        .item-info p { margin: 5px 0 0; color: #888; font-size: 13px; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13px; }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        .total-section { margin-top: 20px; border-top: 2px solid #eee; padding-top: 15px; }
+        .total-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .grand-total { font-weight: bold; font-size: 18px; color: var(--primary-color); }
+
+        .btn-place-order {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-place-order:hover { background: #444; }
+
+        .secure-text { text-align: center; font-size: 12px; color: #aaa; margin-top: 15px; }
+    </style>
+</head>
+<body>
+<header class="navbar">
+    <div class="logo">NexGen</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">Categories</a>
+        <a href="#">Account</a>
+    </nav>
+</header>
+
+<main class="checkout-container">
+    <section class="order-summary">
+        <h2>Order Summary</h2>
+        <div class="item-list">
+            <div class="cart-item">
+                <img src="https://via.placeholder.com/60" alt="Product">
+                <div class="item-info">
+                    <h4>Galaxy S24 Ultra</h4>
+                    <p>Qty: 1</p>
+                </div>
+                <div class="item-price">Rs. 450,000.00</div>
+            </div>
+            <div class="cart-item">
+                <img src="https://via.placeholder.com/60" alt="Product">
+                <div class="item-info">
+                    <h4>NexGen Smartwatch Pro</h4>
+                    <p>Qty: 1</p>
+                </div>
+                <div class="item-price">Rs. 45,000.00</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="payment-details">
+        <h2>Shipping & Payment</h2>
+        <form action="/placeOrder" method="POST">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label>Shipping Address</label>
+                <input type="text" placeholder="Address Line 1" required>
+                <input type="text" placeholder="City, State" required>
+            </div>
+
+            <div class="payment-method">
+                <label><input type="radio" name="pay" checked> PayPal</label>
+                <label><input type="radio" name="pay"> Credit Card</label>
+            </div>
+
+            <div class="total-section">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span>Rs. 495,000.00</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span>Order Total</span>
+                    <span>Rs. 495,000.00</span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-place-order">PLACE ORDER NOW</button>
+        </form>
+        <p class="secure-text">🔒 Secure Checkout | 30-Day Returns</p>
+    </section>
+</main>
+</body>
+</html>

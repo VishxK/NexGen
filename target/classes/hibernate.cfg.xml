@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/nexgen?useSSL=false&amp;allowPublicKeyRetrieval=true</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">Vishwa@772</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <property name="hibernate.show_sql">true</property>
+
+        <mapping class="com.vish.nexgen.entity.City"/>
+        <mapping class="com.vish.nexgen.entity.Address"/>
+        <mapping class="com.vish.nexgen.entity.Status"/>
+<!--        <mapping class="lk.vish.nexgen.entity.Seller"/>-->
+        <mapping class="com.vish.nexgen.entity.User"/>
+<!--        <mapping class="entity.com.vish.nexgen.Brand"/>-->
+<!--        <mapping class="entity.com.vish.nexgen.Model"/>-->
+<!--        <mapping class="entity.com.vish.nexgen.Color"/>-->
+<!--        <mapping class="entity.com.vish.nexgen.Storage"/>-->
+<!--        <mapping class="entity.com.vish.nexgen.Quality"/>-->
+<!--        <mapping class="entity.com.vish.nexgen.Product"/>-->
+<!--        <mapping class="entity.com.vish.nexgen.DeliveryType"/>-->
+<!--        <mapping class="entity.com.vish.nexgen.Order"/>-->
+<!--        <mapping class="entity.com.vish.nexgen.OrderdItems"/>-->
+<!--        <mapping class="entity.com.vish.nexgen.Discount"/>-->
+<!--        <mapping class="entity.com.vish.nexgen.Stock"/>-->
+<!--        <mapping class="lk.vish.nexgen.entity.Cart"/>-->
+
+    </session-factory>
+</hibernate-configuration>
